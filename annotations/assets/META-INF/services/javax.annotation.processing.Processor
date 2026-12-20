@@ -1,0 +1,7 @@
+subvoyage.annotations.processors.impl.AssetsProcessor
+subvoyage.annotations.processors.impl.LoadProcessor
+subvoyage.annotations.processors.impl.StructProcessor
+subvoyage.annotations.processors.impl.RegionsProcessor
+subvoyage.annotations.processors.entity.EntityProcessor
+subvoyage.annotations.processors.entity.MergeProcessor
+subvoyage.annotations.processors.entity.DupeProcessor

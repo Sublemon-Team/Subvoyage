@@ -1,185 +1,131 @@
+import groovy.json.*
 
-buildscript {
-    repositories {
-        mavenLocal();
-        mavenCentral();
-        maven{ url "https://raw.githubusercontent.com/Zelaux/MindustryRepo/master/repository" }
-        maven{ url 'https://www.jitpack.io' }
-    }
-    dependencies {
-
-    }
-}
-
-apply plugin: "java"
-
-version '1.0'
-
-sourceSets.main.java.srcDirs = ["src"]
-
-java {
-    toolchain {
-        languageVersion = JavaLanguageVersion.of(17) // Replace 17 with your desired Java version
-    }
-}
-/** MINDUSTRY RUN CLIENT
-   * by Skoow (and thanks to IriDark for some code)
-   * change or add "mindustry_run_version" to gradle.properties to start
-     example: mindustry_run_version = v146
-*/ 
-import java.nio.channels.Channels
-import java.nio.channels.FileChannel
-import java.nio.channels.ReadableByteChannel
-
-task createModZip (type: Zip) {
-    dependsOn jar
-    from { [zipTree("$buildDir/libs/${project.archivesBaseName}Desktop.jar")] }
-    into("mod_contents")
-}
-
-task copyJar(type: Copy) {
-    dependsOn createModZip
-    from("$buildDir/libs/${project.archivesBaseName}Desktop.jar")
-    into("${System.getProperty('user.home')}/AppData/Roaming/MindustryTesting/${project.archivesBaseName}/Mindustry/mods/")
-}
-
-task runClient(type: JavaExec) {
-    dependsOn copyJar
-    group = 'runs'
-    description = 'Mindustry RunClient'
-    String githubClientUrl = "https://github.com/Anuken/Mindustry/releases/download/${mindustry_run_version}/Mindustry.jar"
-    String dataFolder = System.getenv("APPDATA") + "\\MindustryTesting";
-    File dataFolderFile = new File(dataFolder);
-    dataFolderFile.mkdir();
-    File clientFile = new File(dataFolderFile, "client-${mindustry_run_version}.jar");
-    println "\u001B[33mChecking for Mindustry \u001B[35m${mindustry_run_version} \u001B[33mclient..\u001B[0m";
-    if (!clientFile.exists()) {
-        println "\u001B[33mClient not found. Download started..\u001B[0m";
-        URL url = new URL(githubClientUrl);
-        ReadableByteChannel readableByteChannel = Channels.newChannel(url.openStream());
-        FileOutputStream fileOutputStream = new FileOutputStream(clientFile);
-        FileChannel fileChannel = fileOutputStream.getChannel();
-        clientFile.createNewFile();
-        fileChannel.transferFrom(readableByteChannel, 0, Long.MAX_VALUE);
-
-        readableByteChannel.close();
-        fileOutputStream.close();
-        fileChannel.close();
-
-        println "\u001B[32mClient has been downloaded successfully.\u001B[0m";
-    }
-    println "\u001B[32mStarting Mindustry client..\u001B[0m"
-
-    environment "APPDATA", "${dataFolder}\\${project.archivesBaseName}";
-    environment "DEVELOPMENT", "true";
-
-    classpath = files(clientFile.getAbsolutePath())
-    main = 'mindustry.desktop.DesktopLauncher'
-    args("-debug")
-
-    doLast {
-        println "\u001B[32mDeleting temporary mod file..\u001B[0m"
-        String modsFolder = System.getenv("APPDATA") + "\\MindustryTesting\\${project.archivesBaseName}\\Mindustry\\mods";
-        File modFile = new File(modsFolder,"${project.archivesBaseName}Desktop.jar");
-        modFile.delete();
-    }
-}
-
-task createModZipLinux (type: Zip) {
-    dependsOn jar
-    from { [zipTree("$buildDir/libs/${project.archivesBaseName}Desktop.jar")] }
-    into("mod_contents")
-}
-
-
-repositories{
-    mavenCentral()
-    maven{ url "https://raw.githubusercontent.com/Zelaux/MindustryRepo/master/repository" }
-    maven{ url 'https://www.jitpack.io' }
-    maven { url = uri("https://maven.xpdustry.com/mindustry") }
-}
-
-java{
-    targetCompatibility = 8
-    sourceCompatibility = JavaVersion.VERSION_17
-}
+def modInfo = new JsonSlurper().parse(file('mod.json'))
 
 ext{
-    //the build number that this mod is made for
-    mindustryVersion = mindustry_run_version
-    jabelVersion = "93fde537c7"
-    //windows sucks
-    isWindows = System.getProperty("os.name").toLowerCase().contains("windows")
-    sdkRoot = System.getenv("ANDROID_HOME") ?: System.getenv("ANDROID_SDK_ROOT")
+    modName = modInfo.name
+    modDisplayName = modInfo.displayName.toString().replaceAll(/\s+/, '')
+    modVersion = modInfo.version
+    classPrefix = project.findProperty('classPrefix') ?: modDisplayName
 }
 
-//java 8 backwards compatibility flag
+buildscript{
+    dependencies{
+        classpath "com.github.Anuken.Arc:arc-core:$arcVersion"
+        classpath "com.github.Anuken.Mindustry:core:$mindustryVersion"
+        classpath "com.squareup:javapoet:$javapoetVersion"
+    }
+
+    repositories{
+        mavenCentral()
+        maven{ url = "https://raw.githubusercontent.com/Zelaux/MindustryRepo/master/repository" }
+        maven{ url = "https://maven.xpdustry.com/mindustry" }
+        maven{ url = "https://jitpack.io" }
+    }
+}
+
 allprojects{
-    tasks.withType(JavaCompile){
-        options.compilerArgs.addAll(['--release', '8'])
+    apply plugin: 'java'
+    apply plugin: 'maven-publish'
+
+    version = rootProject.ext.modVersion
+
+    ext{
+        def localProp = new File(rootDir, 'local.properties')
+        sdkRoot = System.getenv('ANDROID_HOME') ?: System.getenv('ANDROID_SDK_ROOT') ?: (localProp.exists() ? new Properties().tap{ load(localProp.newInputStream()) }.getProperty('sdk.dir') : null)
+        assetsDir = project(':main').file('assets')
+    }
+
+    repositories{
+        mavenCentral()
+        maven{ url = "https://raw.githubusercontent.com/Zelaux/MindustryRepo/master/repository" }
+        maven{ url = "https://maven.xpdustry.com/mindustry" }
+        maven{ url = "https://jitpack.io" }
+    }
+
+    java{
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+        withJavadocJar()
+        withSourcesJar()
+    }
+
+    publishing.publications{
+        create('maven', MavenPublication){ from components.java }
+    }
+
+    tasks.withType(JavaCompile).configureEach{
+        options.incremental = true
+        options.encoding = 'UTF-8'
+        options.compilerArgs += [
+            "-AmodName=${rootProject.ext.modName}",
+            "-AclassPrefix=${rootProject.ext.classPrefix}",
+            "-ArootDir=${rootDir.absolutePath}"
+        ]
+        options.fork = true
+        options.forkOptions.jvmArgs += [
+            '--add-opens=jdk.compiler/com.sun.tools.javac.api=ALL-UNNAMED',
+            '--add-opens=jdk.compiler/com.sun.tools.javac.code=ALL-UNNAMED',
+            '--add-opens=jdk.compiler/com.sun.tools.javac.model=ALL-UNNAMED',
+            '--add-opens=jdk.compiler/com.sun.tools.javac.processing=ALL-UNNAMED',
+            '--add-opens=jdk.compiler/com.sun.tools.javac.parser=ALL-UNNAMED',
+            '--add-opens=jdk.compiler/com.sun.tools.javac.util=ALL-UNNAMED',
+            '--add-opens=jdk.compiler/com.sun.tools.javac.tree=ALL-UNNAMED',
+            '--add-opens=java.base/sun.reflect.annotation=ALL-UNNAMED'
+        ]
+    }
+
+    tasks.withType(Javadoc).configureEach{
+        options.addStringOption('Xdoclint:none', '-quiet')
+        options.addStringOption('-release', '17')
+    }
+
+    project(':annotations').tasks.withType(Javadoc).configureEach{ enabled = false }
+}
+
+tasks.register('install', Copy){
+    dependsOn ':main:deploy'
+    from project(':main').tasks.named('deploy')
+    into{
+        def p = findProperty('mindustryPath') ?: "$projectDir/run"
+        file(new File(file(p), "Mindustry.exe").exists() ? "$p/saves/mods" : "$p/mods")
     }
 }
 
-dependencies{
-    compileOnly "com.github.Anuken.Arc:arc-core:$mindustryVersion"
-    compileOnly "com.github.Anuken.Mindustry:core:$mindustryVersion"
+clean.doLast{ delete fileTree('main/assets/icons'){ include '*-icons.properties' } }
 
-    annotationProcessor "com.github.Anuken:jabel:$jabelVersion"
-}
-
-//force arc version
-configurations.all{
-    resolutionStrategy.eachDependency { details ->
-        if(details.requested.group == 'com.github.Anuken.Arc'){
-            details.useVersion "$mindustryVersion"
-        }
-    }
-}
-
-task jarAndroid{
-    dependsOn "jar"
+tasks.register('installClient'){
+    def p = findProperty('mindustryPath') ?: "$projectDir/run"
+    def dir = file(p)
+    def isSteam = new File(dir, "Mindustry.exe").exists()
+    def target = file(isSteam ? "$dir/Mindustry.exe" : "$dir/client-${mindustryVersion}.jar")
+    outputs.file target
 
     doLast{
-        if(!sdkRoot || !new File(sdkRoot).exists()) throw new GradleException("No valid Android SDK found. Ensure that ANDROID_HOME is set to your Android SDK directory.");
-
-        def platformRoot = new File("$sdkRoot/platforms/").listFiles().sort().reverse().find{ f -> new File(f, "android.jar").exists()}
-
-        if(!platformRoot) throw new GradleException("No android.jar found. Ensure that you have an Android platform installed.")
-
-        //collect dependencies needed for desugaring
-        def dependencies = (configurations.compileClasspath.asList() + configurations.runtimeClasspath.asList() + [new File(platformRoot, "android.jar")]).collect{ "--classpath $it.path" }.join(" ")
-
-        def d8 = isWindows ? "d8.bat" : "d8"
-
-        //dex and desugar files - this requires d8 in your PATH
-        "$d8 $dependencies --min-api 14 --output ${project.archivesBaseName}Android.jar ${project.archivesBaseName}Desktop.jar"
-            .execute(null, new File("$buildDir/libs")).waitForProcessOutput(System.out, System.err)
-    }
-}
-
-jar{
-    archiveFileName = "${base.archivesBaseName}Desktop.jar"
-
-    from files(sourceSets.main.output.classesDirs)
-    from files(sourceSets.main.output.resourcesDir)
-    from configurations.runtimeClasspath.collect{ it.isDirectory() ? it : zipTree(it) }
-    from files(layout.projectDirectory.dir('assets'))
-    from(projectDir){
-        include "mod.hjson"
-    }
-}
-
-task deploy(type: Jar){
-    dependsOn jarAndroid
-    dependsOn jar
-    archiveFileName = "${base.archivesBaseName}.jar"
-
-    from{ [zipTree("$buildDir/libs/${project.archivesBaseName}Desktop.jar"), zipTree("$buildDir/libs/${project.archivesBaseName}Android.jar")] }
-
-    doLast{
-        delete{
-            delete "$buildDir/libs/${project.archivesBaseName}Desktop.jar"
-            delete "$buildDir/libs/${project.archivesBaseName}Android.jar"
+        if(isSteam || (target.exists() && target.length() > 0)) return
+        target.parentFile.mkdirs()
+        logger.lifecycle("> Downloading Mindustry ${mindustryVersion}...")
+        URI.create("https://github.com/Anuken/Mindustry/releases/download/${mindustryVersion}/Mindustry.jar").toURL().withInputStream{ is ->
+            target.withOutputStream{ os -> is.transferTo(os) }
         }
+        logger.lifecycle("Installed to '${target.absolutePath}'.")
+    }
+}
+
+tasks.register('runClient'){
+    dependsOn 'installClient', 'install'
+    doLast{
+        def p = findProperty('mindustryPath') ?: "$projectDir/run"
+        def dir = file(p)
+        def isSteam = new File(dir, "Mindustry.exe").exists()
+        def client = file(isSteam ? "$dir/Mindustry.exe" : "$dir/client-${mindustryVersion}.jar")
+        def saves = file(isSteam ? "$dir/saves" : dir)
+
+        logger.lifecycle("> Starting Mindustry.")
+        def pb = new ProcessBuilder(isSteam ? [client.path] : ['java', '-jar', client.path, '-debug'])
+            .directory(saves).inheritIO()
+        pb.environment().put('MINDUSTRY_DATA_DIR', saves.path)
+        pb.environment().put('DEVELOPMENT', 'true')
+        pb.start().waitFor()
     }
 }

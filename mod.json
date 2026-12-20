@@ -1,0 +1,11 @@
+{
+    "name": "subvoyage",
+    "displayName": "Subvoyage",
+    "author": "Sublemon",
+    "description": "Expand campaign with new aquatic and devastated Atlacian planet.",
+    "version": "0.7",
+    "minGameVersion": 160.5,
+    "main": "subvoyage.Subvoyage",
+    "java": true,
+    "hideBrowser": true
+}
