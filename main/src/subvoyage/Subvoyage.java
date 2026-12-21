@@ -10,6 +10,7 @@ import mindustry.game.EventType.FileTreeInitEvent;
 import mindustry.mod.Mod;
 import subvoyage.annotations.Annotations.EnsureLoad;
 import subvoyage.annotations.Annotations.LoadRegs;
+import subvoyage.core.SvPal;
 import subvoyage.feature.Feature;
 import subvoyage.feature.ui.fonticons.FontIcons;
 import subvoyage.feature.ui.modcard.ModCard;
@@ -45,7 +46,7 @@ public class Subvoyage extends Mod{
 
         Seq.with(
                 new FontIcons(ID),
-                new ModCard(),
+                new ModCard(ID),
                 new ModSettings()
         ).each(Feature::init);
 
@@ -64,6 +65,7 @@ public class Subvoyage extends Mod{
 
     @Override
     public void init(){
+        SvPal.init();
     }
 
     @Override
