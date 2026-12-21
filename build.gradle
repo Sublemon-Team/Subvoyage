@@ -1,4 +1,4 @@
-import groovy.json.*
+import groovy.json.JsonSlurper
 
 def modInfo = new JsonSlurper().parse(file('mod.json'))
 
@@ -112,20 +112,16 @@ tasks.register('installClient'){
     }
 }
 
-tasks.register('runClient'){
+tasks.register('runClient', JavaExec) {
     dependsOn 'installClient', 'install'
-    doLast{
-        def p = findProperty('mindustryPath') ?: "$projectDir/run"
-        def dir = file(p)
-        def isSteam = new File(dir, "Mindustry.exe").exists()
-        def client = file(isSteam ? "$dir/Mindustry.exe" : "$dir/client-${mindustryVersion}.jar")
-        def saves = file(isSteam ? "$dir/saves" : dir)
+    def p = findProperty('mindustryPath') ?: "$projectDir/run"
+    def dir = file(p)
+    def client = file("$dir/client-${mindustryVersion}.jar")
 
-        logger.lifecycle("> Starting Mindustry.")
-        def pb = new ProcessBuilder(isSteam ? [client.path] : ['java', '-jar', client.path, '-debug'])
-            .directory(saves).inheritIO()
-        pb.environment().put('MINDUSTRY_DATA_DIR', saves.path)
-        pb.environment().put('DEVELOPMENT', 'true')
-        pb.start().waitFor()
-    }
+    workingDir = dir
+    classpath = files(client)
+    mainClass = 'mindustry.desktop.DesktopLauncher'
+    args = ['-debug']
+    environment 'MINDUSTRY_DATA_DIR', dir.path
+    environment 'DEVELOPMENT', 'true'
 }

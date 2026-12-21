@@ -12,9 +12,13 @@ dependencies{
     compileOnly "com.github.Anuken.Mindustry:core:$mindustryVersion"
     compileOnly project(':annotations')
     annotationProcessor project(':annotations')
+
+    compileOnly "org.projectlombok:lombok:$lombokVersion"
+    annotationProcessor "org.projectlombok:lombok:$lombokVersion"
 }
 
-import arc.util.*
+
+import arc.util.OS
 
 tasks.register('deploy', Jar){
     dependsOn configurations.runtimeClasspath, ':tools:proc'

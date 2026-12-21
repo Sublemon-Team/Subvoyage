@@ -1,26 +1,26 @@
 package subvoyage;
 
-import arc.*;
-import arc.graphics.g2d.TextureRegion;
-import arc.scene.Element;
-import arc.scene.Group;
-import arc.scene.ui.Button;
-import arc.scene.ui.Label;
-import arc.scene.ui.layout.Cell;
-import arc.scene.ui.layout.Table;
-import arc.util.*;
-import mindustry.Vars;
-import mindustry.ctype.*;
-import mindustry.game.EventType.*;
-import mindustry.gen.Icon;
-import mindustry.mod.*;
-import mindustry.ui.BorderImage;
-import mindustry.ui.Styles;
-import mindustry.ui.dialogs.*;
-import subvoyage.annotations.Annotations.*;
-import subvoyage.gen.*;
+import arc.Core;
+import arc.Events;
+import arc.struct.Seq;
+import mindustry.ctype.Content;
+import mindustry.ctype.MappableContent;
+import mindustry.game.EventType.ContentInitEvent;
+import mindustry.game.EventType.FileTreeInitEvent;
+import mindustry.mod.Mod;
+import subvoyage.annotations.Annotations.EnsureLoad;
+import subvoyage.annotations.Annotations.LoadRegs;
+import subvoyage.feature.Feature;
+import subvoyage.feature.ui.fonticons.FontIcons;
+import subvoyage.feature.ui.modcard.ModCard;
+import subvoyage.feature.ui.modsettings.ModSettings;
+import subvoyage.gen.Regions;
+import subvoyage.gen.SvContentRegionRegistry;
+import subvoyage.gen.SvEntityMapping;
+import subvoyage.gen.SvSounds;
 
-import static mindustry.Vars.*;
+import static mindustry.Vars.content;
+import static mindustry.Vars.headless;
 
 /**
  * The mod's main mod class. Contains static references to other modules.
@@ -30,6 +30,7 @@ import static mindustry.Vars.*;
 @EnsureLoad
 public class Subvoyage extends Mod{
     public static boolean tools = false;
+    public static final String ID = "subvoyage";
 
     public Subvoyage(){
         this(false);
@@ -38,20 +39,26 @@ public class Subvoyage extends Mod{
     public Subvoyage(boolean tools){
         Subvoyage.tools = tools;
 
-        if(!headless){
-            Events.on(FileTreeInitEvent.class, e -> Core.app.post(SvSounds::load));
-            Events.on(ClientLoadEvent.class, e -> {});
-        }
+        Seq.<Feature>with().each(Feature::init);
 
+        if(headless) return;
+
+        Seq.with(
+                new FontIcons(ID),
+                new ModCard(),
+                new ModSettings()
+        ).each(Feature::init);
+
+        Events.on(FileTreeInitEvent.class, e -> Core.app.post(SvSounds::load));
         Events.on(ContentInitEvent.class, e -> {
-            if(!headless){
-                Regions.load();
-                content.each(content -> {
-                    if(isSubvoyage(content) && content instanceof MappableContent mContent){
-                        SvContentRegionRegistry.load(mContent);
-                    }
-                });
-            }
+            Regions.load();
+
+            content.each(content -> {
+                if(!isSubvoyage(content)) return;
+                if(!(content instanceof MappableContent mappable)) return;
+
+                SvContentRegionRegistry.load(mappable);
+            });
         });
     }
 
@@ -65,6 +72,7 @@ public class Subvoyage extends Mod{
     }
 
     public static boolean isSubvoyage(Content content){
-        return content.minfo.mod != null && content.minfo.mod.name.equals("subvoyage");
+        var mod = content.minfo.mod;
+        return mod != null && mod.name.equals(ID);
     }
 }
