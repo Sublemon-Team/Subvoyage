@@ -1,0 +1,136 @@
+package subvoyage.content.block;
+
+import arc.func.Cons;
+import mindustry.content.Fx;
+import mindustry.type.Item;
+import mindustry.world.Block;
+import mindustry.world.blocks.environment.*;
+import mindustry.world.meta.Attribute;
+import subvoyage.content.SvAttribute;
+import subvoyage.content.SvItems;
+
+public class SvEnvironment {
+    public static Block
+    //floors
+    legartyteStone, darkLegartyteStone, legarflaveStone, legarmuscStone, archalyteStone, darkArchalyteStone, agariteStone,
+    sodaliteStone, darkSodaliteStone, hardWater, darkHardWater, crudesQuarry, sulfurSand, cracks,
+    //ores
+    oreSpaclanium,oreCorallite,oreSulfur,oreIridium,oreChromium,
+    wallOreSpaclanium, wallOreCorallite, wallOreIridium, wallOreChromium,
+    //walls
+    legartyteWall, legarflaveWall, legarmuscWall, archalyteWall, agariteWall, sodaliteWall,
+    //props
+    legartyteBoulder, darkLegartyteBoulder, archalyteBoulder, archalyteSpikes, agariteBoulder, agariteBlocks, sodaliteBoulder,
+    sodaliteBlocks, muscTree
+    ;
+
+    // legaryellowStone -> legarflaveStone
+    // legargreenStone -> legarmuscStone
+    // agaryte -> agarite
+    // sodilate -> sodalite
+
+    private static final Cons<Floor>
+    NONE = f -> {},
+    LEGARTYTE = f -> {},
+    ARCHALYTE = f -> {},
+    AGARITE = f -> {},
+    SODALITE = f -> f.attributes.set(SvAttribute.sodalite, 1f);
+
+    public static void load() {
+        legartyteStone = atlacianFloor("legartyte-stone", LEGARTYTE);
+        darkLegartyteStone = atlacianFloor("dark-legartyte-stone", LEGARTYTE);
+        legarflaveStone = atlacianFloor("legaryellow-stone", LEGARTYTE);
+        legarmuscStone = atlacianFloor("legargreen-stone", LEGARTYTE);
+        archalyteStone = atlacianFloor("archalyte-stone", ARCHALYTE);
+        darkArchalyteStone = atlacianFloor("dark-archalyte-stone", ARCHALYTE);
+        agariteStone = atlacianFloor("agaryte-stone", AGARITE);
+        sodaliteStone = atlacianFloor("sodilate", SODALITE);
+        darkSodaliteStone = atlacianFloor("dark-sodilate", SODALITE);
+        crudesQuarry = new SteamVent("crudes-quarry") {{
+            parent = blendGroup = legartyteStone;
+            attributes.set(SvAttribute.crude, 1f);
+            effect = Fx.none;
+            variants = 2;
+        }};
+        sulfurSand = hydrocycloneFloor("sulfur-sand", SvItems.sulfur, NONE);
+
+        oreSpaclanium = new OreBlock(SvItems.spaclanium);
+        oreCorallite = new OreBlock(SvItems.corallite);
+        oreSulfur = new OreBlock(SvItems.sulfur);
+        oreIridium = new OreBlock(SvItems.iridium);
+        oreChromium = new OreBlock(SvItems.chrome);
+        wallOreSpaclanium = oreWall(SvItems.spaclanium);
+        wallOreCorallite = oreWall(SvItems.corallite);
+        wallOreIridium = oreWall(SvItems.iridium);
+        wallOreChromium = oreWall(SvItems.chrome);
+
+        legartyteWall = wall("legartyte-wall", legartyteStone, darkLegartyteStone);
+        legarflaveWall = wall("legaryellow-wall", legarflaveStone);
+        legarmuscWall = wall("legargreen-wall", legarmuscStone);
+        archalyteWall = wall("archalyte-wall", archalyteStone, darkArchalyteStone);
+        agariteWall = wall("agaryte-wall", agariteStone);
+        sodaliteWall = wall("sodilate-wall", sodaliteStone, darkSodaliteStone);
+
+        legartyteBoulder = boulder("legartyte-boulder", 2, legartyteStone);
+        darkLegartyteBoulder = boulder("dark-legartyte-boulder", 2, darkLegartyteStone);
+        archalyteBoulder = boulder("archalyte-boulder", 3, archalyteStone, darkArchalyteStone);
+        archalyteSpikes = blocks("archalyte-spikes", 2);
+        agariteBoulder = boulder("agaryte-boulder", 2, agariteStone);
+        agariteBlocks = blocks("agaryte-blocks", 2);
+        sodaliteBoulder = boulder("sodilate-boulder", 2, sodaliteStone, darkSodaliteStone);
+        sodaliteBlocks = blocks("sodilate-blocks", 3);
+
+        // muscTree = ...
+    }
+
+    private static Floor atlacianFloor(String name, Cons<Floor> constructor) {
+        return new Floor(name) {{
+            attributes.set(Attribute.water, -1f);
+            variants = 3;
+            constructor.get(this);
+        }};
+    }
+
+    private static Floor hydrocycloneFloor(String name, Item drop, Cons<Floor> constructor) {
+        return atlacianFloor(name, f -> {
+            f.itemDrop = drop;
+            f.playerUnmineable = true;
+            f.variants = 1;
+        });
+    }
+
+    private static OreBlock oreWall(Item item) {
+        return new OreBlock("ore-wall-"+item.name, item){{
+            wallOre = true;
+            needsSurface = false;
+        }};
+    }
+
+    private static StaticWall wall(String name, Block...floors) {
+        return new StaticWall(name){{
+            for (Block block : floors) {
+                block.asFloor().wall = this;
+            }
+            variants = 3;
+        }};
+    }
+
+    private static Prop boulder(String name, int vars, Block...floors) {
+        return new Prop(name){{
+            variants = vars;
+            for (Block block : floors) {
+                block.asFloor().decoration = this;
+            }
+            forceDark = true;
+        }};
+    }
+
+    private static TallBlock blocks(String name, int vars) {
+        return new TallBlock(name){{
+            variants = vars;
+            clipSize = 128f;
+            shadowAlpha = 0.5f;
+            shadowOffset = -2.5f;
+        }};
+    }
+}

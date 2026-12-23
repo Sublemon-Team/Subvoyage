@@ -10,8 +10,12 @@ import mindustry.game.EventType.FileTreeInitEvent;
 import mindustry.mod.Mod;
 import subvoyage.annotations.Annotations.EnsureLoad;
 import subvoyage.annotations.Annotations.LoadRegs;
+import subvoyage.content.SvBlocks;
+import subvoyage.content.SvItems;
+import subvoyage.content.SvPlanets;
 import subvoyage.core.SvPal;
 import subvoyage.feature.Feature;
+import subvoyage.feature.ui.drawables.Drawables;
 import subvoyage.feature.ui.fonticons.FontIcons;
 import subvoyage.feature.ui.modcard.ModCard;
 import subvoyage.feature.ui.modsettings.ModSettings;
@@ -47,7 +51,8 @@ public class Subvoyage extends Mod{
         Seq.with(
                 new FontIcons(ID),
                 new ModCard(ID),
-                new ModSettings()
+                new ModSettings(),
+                new Drawables(ID, "atlacian")
         ).each(Feature::init);
 
         Events.on(FileTreeInitEvent.class, e -> Core.app.post(SvSounds::load));
@@ -70,6 +75,10 @@ public class Subvoyage extends Mod{
 
     @Override
     public void loadContent(){
+        SvItems.load();
+        SvBlocks.load();
+        SvPlanets.load();
+
         SvEntityMapping.init();
     }
 
