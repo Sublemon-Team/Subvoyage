@@ -68,6 +68,15 @@ public class AtlacianPlanetType extends Planet {
     }
 
     @Override
+    public void drawClouds(PlanetParams params, Mat3D projection, Mat3D transform) {
+        Gl.depthMask(false);
+        Blending.additive.apply();
+        super.drawClouds(params, projection, transform);
+        Blending.normal.apply();
+        Gl.depthMask(true);
+    }
+
+    @Override
     public void drawAtmosphere(Mesh atmosphere, Camera3D cam) {
         Gl.depthMask(false);
         Blending.additive.apply();
@@ -76,7 +85,6 @@ public class AtlacianPlanetType extends Planet {
         Shaders.atmosphere.planet = this;
         Shaders.atmosphere.bind();
         Shaders.atmosphere.apply();
-
         atmosphere.render(Shaders.atmosphere, Gl.triangles);
 
         if (atmMesh != null && params != null) {
@@ -86,7 +94,6 @@ public class AtlacianPlanetType extends Planet {
         Blending.normal.apply();
         Gl.depthMask(true);
     }
-
     @Override
     public void fill(VertexBatch3D batch, Sector sector, Color color, float offset) {
         float rr = PlanetRenderer.outlineRad * radius + offset;

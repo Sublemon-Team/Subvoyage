@@ -13,7 +13,9 @@ import subvoyage.annotations.Annotations.LoadRegs;
 import subvoyage.content.SvBlocks;
 import subvoyage.content.SvItems;
 import subvoyage.content.SvPlanets;
+import subvoyage.content.SvShaders;
 import subvoyage.core.SvPal;
+import subvoyage.core.graphics.mesh.AuroraMesh;
 import subvoyage.feature.Feature;
 import subvoyage.feature.ui.drawables.Drawables;
 import subvoyage.feature.ui.fonticons.FontIcons;
@@ -55,7 +57,10 @@ public class Subvoyage extends Mod{
                 new Drawables(ID, "atlacian")
         ).each(Feature::init);
 
-        Events.on(FileTreeInitEvent.class, e -> Core.app.post(SvSounds::load));
+        Events.on(FileTreeInitEvent.class, e -> {
+            Core.app.post(SvSounds::load);
+            Core.app.post(SvShaders::load);
+        });
         Events.on(ContentInitEvent.class, e -> {
             Regions.load();
 
@@ -80,6 +85,8 @@ public class Subvoyage extends Mod{
         SvPlanets.load();
 
         SvEntityMapping.init();
+
+        AuroraMesh.load();
     }
 
     public static boolean isSubvoyage(Content content){

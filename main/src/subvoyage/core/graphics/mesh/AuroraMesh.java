@@ -9,10 +9,10 @@ import arc.math.geom.Vec3;
 import arc.util.Time;
 import arc.util.Tmp;
 import mindustry.Vars;
-import mindustry.graphics.Shaders;
 import mindustry.graphics.g3d.PlanetMesh;
 import mindustry.graphics.g3d.PlanetParams;
 import mindustry.type.Planet;
+import subvoyage.content.SvShaders;
 import subvoyage.utilities.MeshHelper;
 
 import static mindustry.Vars.tree;
@@ -124,24 +124,12 @@ public class AuroraMesh extends PlanetMesh {
         Blending.normal.apply();
     }
 
-    @Override
-    public void preRender(PlanetParams params) {
-        var s = Shaders.planet;
-        s.planet = planet;
-        s.lightDir
-                .set(planet.solarSystem.position)
-                .sub(planet.position)
-                .rotate(Vec3.Y, planet.getRotation())
-                .nor();
-        s.ambientColor.set(planet.solarSystem.lightColor);
-    }
-
     private void setPlanetInfo(Shader shader, String name, Planet target) {
         Vec3 p = target.position;
         shader.setUniformf(name, p.x, p.y, p.z, target.radius);
     }
 
     private static Shader shader() {
-        return Shaders.planet;
+        return SvShaders.planet;
     }
 }
