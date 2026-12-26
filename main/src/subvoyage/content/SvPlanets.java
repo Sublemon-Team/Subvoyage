@@ -85,7 +85,7 @@ public class SvPlanets {
             campaignRuleDefaults.hideSpawns = false;
         }};
 
-        mara = makeAsteroid("mara", atlacian, SvEnvironment.sodaliteStone, Blocks.crystalFloor, 4, 0.3f, 3, 1f);
+        mara = makeAsteroid("mara", atlacian, SvEnvironment.sodaliteStone, Blocks.crystallineStone, 4, 0.3f, 3, 1f);
         thalia = makeAsteroid("thalia", atlacian, SvEnvironment.darkLegartyteStone, SvEnvironment.legarflaveStone, 8, 0.3f, 2, 1f);
     }
 
@@ -109,6 +109,8 @@ public class SvPlanets {
             clipRadius = 2f;
             defaultEnv = 2;
             icon = "commandRally";
+
+            orbitRadius = 24f / pieces;
 
             generator = new AsteroidGenerator();
             cgen.get((AsteroidGenerator) generator);

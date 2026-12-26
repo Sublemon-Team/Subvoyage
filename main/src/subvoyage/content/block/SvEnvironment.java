@@ -1,7 +1,10 @@
 package subvoyage.content.block;
 
+import arc.Core;
 import arc.func.Cons;
+import mindustry.content.Blocks;
 import mindustry.content.Fx;
+import mindustry.content.StatusEffects;
 import mindustry.type.Item;
 import mindustry.world.Block;
 import mindustry.world.blocks.environment.*;
@@ -46,6 +49,8 @@ public class SvEnvironment {
         agariteStone = atlacianFloor("agaryte-stone", AGARITE);
         sodaliteStone = atlacianFloor("sodilate", SODALITE);
         darkSodaliteStone = atlacianFloor("dark-sodilate", SODALITE);
+        hardWater = hardWaterFloor("hard-water", 0.5f);
+        darkHardWater = hardWaterFloor("dark-hard-water", 0.45f);
         crudesQuarry = new SteamVent("crudes-quarry") {{
             parent = blendGroup = legartyteStone;
             attributes.set(SvAttribute.crude, 1f);
@@ -53,6 +58,7 @@ public class SvEnvironment {
             variants = 2;
         }};
         sulfurSand = hydrocycloneFloor("sulfur-sand", SvItems.sulfur, NONE);
+        ((Floor) Blocks.water).supportsOverlay = true;
 
         oreSpaclanium = new OreBlock(SvItems.spaclanium);
         oreCorallite = new OreBlock(SvItems.corallite);
@@ -97,6 +103,30 @@ public class SvEnvironment {
             f.playerUnmineable = true;
             f.variants = 1;
         });
+    }
+
+    private static Floor hardWaterFloor(String name, float liqMultiplier) {
+        return new Floor(name) {{
+            speedMultiplier = 0.9f;
+            variants = 0;
+            status = StatusEffects.wet;
+            statusDuration = 90f;
+            liquidDrop = SvItems.hardWater;
+            liquidMultiplier = liqMultiplier;
+            isLiquid = true;
+            //cacheLayer = SvShaders.hardWaterLayer;
+            albedo = 0.9f;
+            supportsOverlay = true;
+            hasShadow = false;
+            blendGroup = Blocks.water;
+            attributes.set(SvAttribute.sodalite, 1f);
+        }
+
+        @Override
+        public void load() {
+            super.load();
+            edgeRegion = Core.atlas.find(name + "-edge");
+        }};
     }
 
     private static OreBlock oreWall(Item item) {
