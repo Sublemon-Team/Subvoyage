@@ -34,10 +34,10 @@ public class SvPlanets {
 
             meshLoader = () -> new HexMesh(this, 6);
             atmosphereMesh = () -> new MultiMesh(
-                    aurora(this, 360, 1.9f / 0.6f, 0.15f, -3f, ringPos),
-                    aurora(this, 270, 1.2f / 0.6f, 1.05f, 1f, ringPos),
-                    aurora(this, 360, -1.9f / 0.6f, 0.15f, -5f, ringPos),
-                    aurora(this, 270, -1.2f / 0.6f, 1.05f, 3f, ringPos)
+                    aurora(this, 360, 1.9f / 0.6f, 0.22f, -3f, ringPos),
+                    aurora(this, 270, 1.2f / 0.6f, 1.13f, 1f, ringPos),
+                    aurora(this, 360, -1.9f / 0.6f, 0.21f, -5f, ringPos),
+                    aurora(this, 270, -1.2f / 0.6f, 1.11f, 3f, ringPos)
             );
             cloudMeshLoader = () -> new MultiMesh(
                     new HexSkyMesh(this, 2, 0.9f, 0.25f, 6, SvPal.atlacianAtmosphere.cpy().lerp(Color.white, 0.3f).a(0.1f), 3, 0.42f, 0.8f, 0.43f),
