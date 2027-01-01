@@ -5,7 +5,7 @@ import mindustry.gen.Building;
 public interface BuildingExtAccessor<T extends Building> {
     BuildingExt<T> getExt();
 
-    default <E extends Building> BuildingExtAccessor<E> cast() {
-        return (BuildingExtAccessor<E>) this;
-    }
+    default void components(BuildingComponent<T>[] components) {
+        getExt().components.addAll(components);
+    };
 }

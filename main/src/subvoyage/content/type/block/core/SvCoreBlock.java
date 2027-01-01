@@ -12,9 +12,9 @@ import subvoyage.feature.ext.block.BlockExtAccessor;
 import subvoyage.feature.ext.building.BuildingExt;
 import subvoyage.feature.ext.building.BuildingExtAccessor;
 
-public class SvCoreBlock extends CoreBlock implements BlockExtAccessor<SvCoreBlock> {
+public class SvCoreBlock extends CoreBlock implements BlockExtAccessor<SvCoreBlock, SvCoreBlock.SvCoreBuild> {
     @Getter
-    private final BlockExt<SvCoreBlock> ext = new BlockExt<>(this);
+    private final BlockExt<SvCoreBlock, SvCoreBuild> ext = new BlockExt<>(this);
 
     public Seq<Item> incineratedItems = new Seq<>();
 
@@ -24,7 +24,7 @@ public class SvCoreBlock extends CoreBlock implements BlockExtAccessor<SvCoreBlo
 
     @Override
     protected TextureRegion[] icons() {
-        return ext.getIcons() != null ? ext.getIcons().get(this) : super.icons();
+        return ext.icons(super::icons);
     }
 
     public class SvCoreBuild extends CoreBuild implements BuildingExtAccessor<SvCoreBuild> {

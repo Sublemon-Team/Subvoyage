@@ -1,6 +1,5 @@
 package subvoyage.content.block;
 
-import arc.graphics.g2d.TextureRegion;
 import arc.struct.Seq;
 import mindustry.Vars;
 import mindustry.content.Blocks;
@@ -8,13 +7,13 @@ import mindustry.type.Category;
 import mindustry.world.Block;
 import mindustry.world.meta.BuildVisibility;
 import subvoyage.content.SvTeam;
+import subvoyage.content.type.block.component.ReplaceTeamIconc;
 import subvoyage.content.type.block.core.SvCoreBlock;
 
 import static mindustry.content.Items.copper;
 import static mindustry.type.ItemStack.with;
 import static subvoyage.content.SvItems.*;
 import static subvoyage.feature.ext.block.BlockExt.atl;
-import static subvoyage.feature.ext.block.BlockExt.overrideIcons;
 
 public class SvStorage {
     public static Block
@@ -33,8 +32,9 @@ public class SvStorage {
         corePuffer = new SvCoreBlock("core-puffer") {{
             requirements(Category.effect, atl(coreZone),
                     with(spaclanium, 400, corallite, 400, clay, 150));
-            overrideIcons(this, block ->
-                    new TextureRegion[]{region, teamRegions[SvTeam.melius.id]});
+            components(
+                    new ReplaceTeamIconc<>(SvTeam.melius)
+            );
 
             //unitType = commute;
             unitCapModifier = 12;
@@ -43,8 +43,7 @@ public class SvStorage {
             isFirstTier = true;
             requiresCoreZone = true;
 
-            health = 4000;
-            itemCapacity = 3000;
+            health = 4000;            itemCapacity = 3000;
             size = 4;
 
             incinerateNonBuildable = true;

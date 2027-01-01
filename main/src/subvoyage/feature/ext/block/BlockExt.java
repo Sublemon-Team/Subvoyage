@@ -1,6 +1,6 @@
 package subvoyage.feature.ext.block;
 
-import arc.func.Func;
+import arc.func.Prov;
 import arc.graphics.g2d.TextureRegion;
 import arc.struct.Seq;
 import lombok.AccessLevel;
@@ -9,18 +9,16 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import mindustry.Vars;
 import mindustry.content.Planets;
+import mindustry.gen.Building;
 import mindustry.world.Block;
 import mindustry.world.meta.BuildVisibility;
 import mindustry.world.meta.Env;
 import subvoyage.content.SvPlanets;
-import subvoyage.feature.ext.building.BuildingExtAccessor;
-
-import java.util.function.Consumer;
 
 @RequiredArgsConstructor
 @Data
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class BlockExt<T extends Block> {
+public class BlockExt<T extends Block, B extends Building> {
     public static BuildVisibility atl(BuildVisibility v){
         return new BuildVisibility(() -> {
             if(Vars.state == null || Vars.state.isMenu()) return true;
@@ -37,15 +35,14 @@ public class BlockExt<T extends Block> {
         return atl(BuildVisibility.shown);
     }
 
-    public static <K extends Block> void overrideIcons(BlockExtAccessor<K> acc, Func<K, TextureRegion[]> icons) {
-        var ext = acc.getExt();
-        ext.setIcons(icons);
-    }
-
-
-
     public final T block;
+    public final Seq<BlockComponent<T, B>> components = Seq.with();
 
-    Func<T, TextureRegion[]> icons = null;
-    Seq<Consumer<BuildingExtAccessor<?>>> onBuilding = Seq.with();
+    public TextureRegion[] icons(Prov<TextureRegion[]> fallback) {
+        for(var c : components) {
+            var icons = c.icons(block);
+            if (icons != null) return icons;
+        }
+        return fallback.get();
+    }
 }
