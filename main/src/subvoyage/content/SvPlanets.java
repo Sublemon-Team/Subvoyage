@@ -17,6 +17,7 @@ import mindustry.type.Sector;
 import mindustry.world.Block;
 import mindustry.world.meta.Env;
 import subvoyage.content.block.SvEnvironment;
+import subvoyage.content.block.SvStorage;
 import subvoyage.content.type.planet.AtlacianPlanetGenerator;
 import subvoyage.content.type.planet.AtlacianPlanetType;
 import subvoyage.core.SvPal;
@@ -44,8 +45,8 @@ public class SvPlanets {
                     new HexSkyMesh(this, 3, 0.5f, 0.27f, 6, SvPal.atlacianAtmosphere.cpy().lerp(Color.white, 0.5f).a(0.2f), 3, 0.42f, 1.2f, 0.45f)
             );
 
-            //defaultCore = SvStorage.corePuffer;
-            //unlockedOnLand.add(SvStorage.corePuffer);
+            defaultCore = SvStorage.corePuffer;
+            unlockedOnLand.add(SvStorage.corePuffer);
             defaultEnv = Env.terrestrial;
 
             alwaysUnlocked = true;
@@ -72,7 +73,7 @@ public class SvPlanets {
 
             ruleSetter = r -> {
                 r.waveTeam = Team.malis;
-                //r.defaultTeam = SvTeam.melius;
+                r.defaultTeam = SvTeam.melius;
                 r.hideSpawns = false;
                 r.fog = true;
                 r.staticFog = true;

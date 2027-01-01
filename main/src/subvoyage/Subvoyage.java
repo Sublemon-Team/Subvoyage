@@ -10,10 +10,7 @@ import mindustry.game.EventType.FileTreeInitEvent;
 import mindustry.mod.Mod;
 import subvoyage.annotations.Annotations.EnsureLoad;
 import subvoyage.annotations.Annotations.LoadRegs;
-import subvoyage.content.SvBlocks;
-import subvoyage.content.SvItems;
-import subvoyage.content.SvPlanets;
-import subvoyage.content.SvShaders;
+import subvoyage.content.*;
 import subvoyage.core.SvPal;
 import subvoyage.core.graphics.mesh.AuroraMesh;
 import subvoyage.feature.Feature;
@@ -25,6 +22,8 @@ import subvoyage.gen.Regions;
 import subvoyage.gen.SvContentRegionRegistry;
 import subvoyage.gen.SvEntityMapping;
 import subvoyage.gen.SvSounds;
+
+import java.util.Objects;
 
 import static mindustry.Vars.content;
 import static mindustry.Vars.headless;
@@ -80,9 +79,13 @@ public class Subvoyage extends Mod{
 
     @Override
     public void loadContent(){
+        SvTeam.load();
+
         SvItems.load();
         SvBlocks.load();
         SvPlanets.load();
+
+        SvLoadouts.load();
 
         SvEntityMapping.init();
 
@@ -92,5 +95,9 @@ public class Subvoyage extends Mod{
     public static boolean isSubvoyage(Content content){
         var mod = content.minfo.mod;
         return mod != null && mod.name.equals(ID);
+    }
+
+    public static boolean isDevelopment() {
+        return System.getenv("DEVELOPMENT") != null || !Objects.equals(System.getenv("DEVELOPMENT"), "false");
     }
 }
