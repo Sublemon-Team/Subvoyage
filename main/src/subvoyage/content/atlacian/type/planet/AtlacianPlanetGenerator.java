@@ -20,6 +20,8 @@ import mindustry.world.blocks.environment.TallBlock;
 import subvoyage.content.atlacian.AtlLoadouts;
 import subvoyage.core.SvPal;
 
+import static subvoyage.content.atlacian.block.AtlEnvironment.*;
+
 public class AtlacianPlanetGenerator extends PlanetGenerator {
 
     //height
