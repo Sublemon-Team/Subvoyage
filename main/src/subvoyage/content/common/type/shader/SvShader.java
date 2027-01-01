@@ -1,4 +1,4 @@
-package subvoyage.content.type.shader;
+package subvoyage.content.common.type.shader;
 
 import arc.graphics.g2d.Draw;
 import arc.graphics.gl.Shader;

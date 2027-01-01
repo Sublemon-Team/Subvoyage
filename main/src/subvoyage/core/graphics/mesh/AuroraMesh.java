@@ -12,7 +12,7 @@ import mindustry.Vars;
 import mindustry.graphics.g3d.PlanetMesh;
 import mindustry.graphics.g3d.PlanetParams;
 import mindustry.type.Planet;
-import subvoyage.content.SvShaders;
+import subvoyage.content.atlacian.AtlShaders;
 import subvoyage.utilities.MeshHelper;
 
 import static mindustry.Vars.tree;
@@ -110,7 +110,7 @@ public class AuroraMesh extends PlanetMesh {
         Gl.depthMask(false);
         Blending.additive.apply();
 
-        Shader shader = SvShaders.planet;
+        Shader shader = AtlShaders.planet;
         shader.bind();
         shader.setUniformMatrix4("u_proj", projection.val);
         shader.setUniformMatrix4("u_trans", mat.setToTranslation(planet.position)

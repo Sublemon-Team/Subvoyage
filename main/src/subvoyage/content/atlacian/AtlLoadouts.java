@@ -1,12 +1,12 @@
-package subvoyage.content;
+package subvoyage.content.atlacian;
 
 import arc.Events;
 import mindustry.game.EventType;
 import mindustry.game.Schematic;
 import mindustry.game.Schematics;
-import subvoyage.content.block.SvStorage;
+import subvoyage.content.atlacian.block.AtlStorage;
 
-public class SvLoadouts {
+public class AtlLoadouts {
     public static Schematic
             corePuffer;
 
@@ -17,8 +17,8 @@ public class SvLoadouts {
             //    Vars.schematics.getLoadouts((CoreBlock) SvStorage.corePuffer).clear();
             //    Vars.schematics.getLoadouts((CoreBlock) SvStorage.corePuffer).add(corePuffer);
             //}
-            SvPlanets.atlacian.defaultCore = SvStorage.corePuffer;
-            SvPlanets.atlacian.generator.defaultLoadout = corePuffer;
+            AtlPlanets.atlacian.defaultCore = AtlStorage.corePuffer;
+            AtlPlanets.atlacian.generator.defaultLoadout = corePuffer;
         });
     }
 }

@@ -10,7 +10,7 @@ import mindustry.game.EventType.FileTreeInitEvent;
 import mindustry.mod.Mod;
 import subvoyage.annotations.Annotations.EnsureLoad;
 import subvoyage.annotations.Annotations.LoadRegs;
-import subvoyage.content.*;
+import subvoyage.content.atlacian.*;
 import subvoyage.core.SvPal;
 import subvoyage.core.graphics.mesh.AuroraMesh;
 import subvoyage.feature.Feature;
@@ -58,7 +58,7 @@ public class Subvoyage extends Mod{
 
         Events.on(FileTreeInitEvent.class, e -> {
             Core.app.post(SvSounds::load);
-            Core.app.post(SvShaders::load);
+            Core.app.post(AtlShaders::load);
         });
         Events.on(ContentInitEvent.class, e -> {
             Regions.load();
@@ -79,13 +79,13 @@ public class Subvoyage extends Mod{
 
     @Override
     public void loadContent(){
-        SvTeam.load();
+        AtlTeam.load();
 
-        SvItems.load();
-        SvBlocks.load();
-        SvPlanets.load();
+        AtlItems.load();
+        AtlBlocks.load();
+        AtlPlanets.load();
 
-        SvLoadouts.load();
+        AtlLoadouts.load();
 
         SvEntityMapping.init();
 

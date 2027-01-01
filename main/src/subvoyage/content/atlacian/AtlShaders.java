@@ -1,10 +1,10 @@
-package subvoyage.content;
+package subvoyage.content.atlacian;
 
 import arc.graphics.gl.Shader;
 import arc.struct.Seq;
-import subvoyage.content.type.shader.PlanetShader;
+import subvoyage.content.common.type.shader.PlanetShader;
 
-public class SvShaders {
+public class AtlShaders {
     public static PlanetShader planet;
 
     public static void load() {

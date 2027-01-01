@@ -13,7 +13,7 @@ import mindustry.gen.Building;
 import mindustry.world.Block;
 import mindustry.world.meta.BuildVisibility;
 import mindustry.world.meta.Env;
-import subvoyage.content.SvPlanets;
+import subvoyage.content.atlacian.AtlPlanets;
 
 @RequiredArgsConstructor
 @Data
@@ -25,7 +25,7 @@ public class BlockExt<T extends Block, B extends Building> {
             if(!v.visible()) return false;
 
             var rules = Vars.state.rules;
-            return rules.planet == SvPlanets.atlacian
+            return rules.planet == AtlPlanets.atlacian
                     || rules.planet == Planets.sun
                     || rules.env == Env.any;
         });

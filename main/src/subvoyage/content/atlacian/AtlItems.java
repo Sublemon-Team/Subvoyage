@@ -1,4 +1,4 @@
-package subvoyage.content;
+package subvoyage.content.atlacian;
 
 import arc.graphics.Color;
 import arc.struct.Seq;
@@ -6,7 +6,7 @@ import mindustry.type.Item;
 import mindustry.type.Liquid;
 import subvoyage.core.SvPal;
 
-public class SvItems{
+public class AtlItems {
     public static final Seq<Item> atlacianItems = new Seq<>();
 
     public static Item corallite,spaclanium, finesand, sulfur,

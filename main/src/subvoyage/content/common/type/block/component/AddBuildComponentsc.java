@@ -1,4 +1,4 @@
-package subvoyage.content.type.block.component;
+package subvoyage.content.common.type.block.component;
 
 import mindustry.gen.Building;
 import mindustry.world.Block;

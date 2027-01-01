@@ -1,4 +1,4 @@
-package subvoyage.content.block;
+package subvoyage.content.atlacian.block;
 
 import arc.Core;
 import arc.func.Cons;
@@ -9,10 +9,10 @@ import mindustry.type.Item;
 import mindustry.world.Block;
 import mindustry.world.blocks.environment.*;
 import mindustry.world.meta.Attribute;
-import subvoyage.content.SvAttribute;
-import subvoyage.content.SvItems;
+import subvoyage.content.atlacian.AtlAttribute;
+import subvoyage.content.atlacian.AtlItems;
 
-public class SvEnvironment {
+public class AtlEnvironment {
     public static Block
     //floors
     legartyteStone, darkLegartyteStone, legarflaveStone, legarmuscStone, archalyteStone, darkArchalyteStone, agariteStone,
@@ -37,7 +37,7 @@ public class SvEnvironment {
     LEGARTYTE = f -> {},
     ARCHALYTE = f -> {},
     AGARITE = f -> {},
-    SODALITE = f -> f.attributes.set(SvAttribute.sodalite, 1f);
+    SODALITE = f -> f.attributes.set(AtlAttribute.sodalite, 1f);
 
     public static void load() {
         legartyteStone = atlacianFloor("legartyte-stone", LEGARTYTE);
@@ -53,22 +53,22 @@ public class SvEnvironment {
         darkHardWater = hardWaterFloor("dark-hard-water", 0.45f);
         crudesQuarry = new SteamVent("crudes-quarry") {{
             parent = blendGroup = legartyteStone;
-            attributes.set(SvAttribute.crude, 1f);
+            attributes.set(AtlAttribute.crude, 1f);
             effect = Fx.none;
             variants = 2;
         }};
-        sulfurSand = hydrocycloneFloor("sulfur-sand", SvItems.sulfur, NONE);
+        sulfurSand = hydrocycloneFloor("sulfur-sand", AtlItems.sulfur, NONE);
         ((Floor) Blocks.water).supportsOverlay = true;
 
-        oreSpaclanium = new OreBlock(SvItems.spaclanium);
-        oreCorallite = new OreBlock(SvItems.corallite);
-        oreSulfur = new OreBlock(SvItems.sulfur);
-        oreIridium = new OreBlock(SvItems.iridium);
-        oreChromium = new OreBlock(SvItems.chrome);
-        wallOreSpaclanium = oreWall(SvItems.spaclanium);
-        wallOreCorallite = oreWall(SvItems.corallite);
-        wallOreIridium = oreWall(SvItems.iridium);
-        wallOreChromium = oreWall(SvItems.chrome);
+        oreSpaclanium = new OreBlock(AtlItems.spaclanium);
+        oreCorallite = new OreBlock(AtlItems.corallite);
+        oreSulfur = new OreBlock(AtlItems.sulfur);
+        oreIridium = new OreBlock(AtlItems.iridium);
+        oreChromium = new OreBlock(AtlItems.chrome);
+        wallOreSpaclanium = oreWall(AtlItems.spaclanium);
+        wallOreCorallite = oreWall(AtlItems.corallite);
+        wallOreIridium = oreWall(AtlItems.iridium);
+        wallOreChromium = oreWall(AtlItems.chrome);
 
         legartyteWall = wall("legartyte-wall", legartyteStone, darkLegartyteStone);
         legarflaveWall = wall("legaryellow-wall", legarflaveStone);
@@ -111,7 +111,7 @@ public class SvEnvironment {
             variants = 0;
             status = StatusEffects.wet;
             statusDuration = 90f;
-            liquidDrop = SvItems.hardWater;
+            liquidDrop = AtlItems.hardWater;
             liquidMultiplier = liqMultiplier;
             isLiquid = true;
             //cacheLayer = SvShaders.hardWaterLayer;
@@ -119,7 +119,7 @@ public class SvEnvironment {
             supportsOverlay = true;
             hasShadow = false;
             blendGroup = Blocks.water;
-            attributes.set(SvAttribute.sodalite, 1f);
+            attributes.set(AtlAttribute.sodalite, 1f);
         }
 
         @Override

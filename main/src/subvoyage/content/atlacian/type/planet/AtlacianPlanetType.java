@@ -1,4 +1,4 @@
-package subvoyage.content.type.planet;
+package subvoyage.content.atlacian.type.planet;
 
 import arc.func.Prov;
 import arc.graphics.Blending;

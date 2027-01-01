@@ -1,4 +1,4 @@
-package subvoyage.content;
+package subvoyage.content.atlacian;
 
 import arc.func.Cons;
 import arc.graphics.Color;
@@ -16,14 +16,14 @@ import mindustry.type.Planet;
 import mindustry.type.Sector;
 import mindustry.world.Block;
 import mindustry.world.meta.Env;
-import subvoyage.content.block.SvEnvironment;
-import subvoyage.content.block.SvStorage;
-import subvoyage.content.type.planet.AtlacianPlanetGenerator;
-import subvoyage.content.type.planet.AtlacianPlanetType;
+import subvoyage.content.atlacian.block.AtlEnvironment;
+import subvoyage.content.atlacian.block.AtlStorage;
+import subvoyage.content.atlacian.type.planet.AtlacianPlanetGenerator;
+import subvoyage.content.atlacian.type.planet.AtlacianPlanetType;
 import subvoyage.core.SvPal;
 import subvoyage.core.graphics.mesh.AuroraMesh;
 
-public class SvPlanets {
+public class AtlPlanets {
     public static Planet atlacian, thalia, mara;
 
     public static void load() {
@@ -45,8 +45,8 @@ public class SvPlanets {
                     new HexSkyMesh(this, 3, 0.5f, 0.27f, 6, SvPal.atlacianAtmosphere.cpy().lerp(Color.white, 0.5f).a(0.2f), 3, 0.42f, 1.2f, 0.45f)
             );
 
-            defaultCore = SvStorage.corePuffer;
-            unlockedOnLand.add(SvStorage.corePuffer);
+            defaultCore = AtlStorage.corePuffer;
+            unlockedOnLand.add(AtlStorage.corePuffer);
             defaultEnv = Env.terrestrial;
 
             alwaysUnlocked = true;
@@ -73,7 +73,7 @@ public class SvPlanets {
 
             ruleSetter = r -> {
                 r.waveTeam = Team.malis;
-                r.defaultTeam = SvTeam.melius;
+                r.defaultTeam = AtlTeam.melius;
                 r.hideSpawns = false;
                 r.fog = true;
                 r.staticFog = true;
@@ -86,8 +86,8 @@ public class SvPlanets {
             campaignRuleDefaults.hideSpawns = false;
         }};
 
-        mara = makeAsteroid("mara", atlacian, SvEnvironment.sodaliteStone, Blocks.crystallineStone, 4, 0.3f, 3, 1f);
-        thalia = makeAsteroid("thalia", atlacian, SvEnvironment.darkLegartyteStone, SvEnvironment.legarflaveStone, 8, 0.3f, 2, 1f);
+        mara = makeAsteroid("mara", atlacian, AtlEnvironment.sodaliteStone, Blocks.crystallineStone, 4, 0.3f, 3, 1f);
+        thalia = makeAsteroid("thalia", atlacian, AtlEnvironment.darkLegartyteStone, AtlEnvironment.legarflaveStone, 8, 0.3f, 2, 1f);
     }
 
     private static AuroraMesh aurora(Planet planet, int count, float speed, float height, float angle, Vec3 ringPos) {

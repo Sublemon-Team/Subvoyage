@@ -1,11 +1,11 @@
-package subvoyage.content;
+package subvoyage.content.atlacian;
 
 import arc.graphics.Color;
 import arc.struct.Seq;
 import mindustry.game.Team;
 import subvoyage.Subvoyage;
 
-public class SvTeam {
+public class AtlTeam {
     public static Seq<Team> all = Seq.with();
     public static Team melius;
     public static void load() {

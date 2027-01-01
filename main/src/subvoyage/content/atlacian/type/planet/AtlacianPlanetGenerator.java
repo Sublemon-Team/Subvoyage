@@ -1,4 +1,4 @@
-package subvoyage.content.type.planet;
+package subvoyage.content.atlacian.type.planet;
 
 import arc.graphics.Color;
 import arc.math.Mathf;
@@ -17,10 +17,8 @@ import mindustry.world.Tile;
 import mindustry.world.TileGen;
 import mindustry.world.blocks.environment.SteamVent;
 import mindustry.world.blocks.environment.TallBlock;
-import subvoyage.content.SvLoadouts;
+import subvoyage.content.atlacian.AtlLoadouts;
 import subvoyage.core.SvPal;
-
-import static subvoyage.content.block.SvEnvironment.*;
 
 public class AtlacianPlanetGenerator extends PlanetGenerator {
 
@@ -46,7 +44,7 @@ public class AtlacianPlanetGenerator extends PlanetGenerator {
 
     {
         baseSeed = 10;
-        defaultLoadout = SvLoadouts.corePuffer;
+        defaultLoadout = AtlLoadouts.corePuffer;
     }
 
     Block[] terrain = {Blocks.water,Blocks.water,Blocks.water,Blocks.water,Blocks.water,darkLegartyteStone,darkLegartyteStone,darkLegartyteStone,legartyteStone,legartyteStone,legartyteStone,legartyteStone,agariteStone,sodaliteStone,archalyteStone,sodaliteStone};

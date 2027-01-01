@@ -1,4 +1,4 @@
-package subvoyage.content.block;
+package subvoyage.content.atlacian.block;
 
 import arc.struct.Seq;
 import mindustry.Vars;
@@ -6,16 +6,16 @@ import mindustry.content.Blocks;
 import mindustry.type.Category;
 import mindustry.world.Block;
 import mindustry.world.meta.BuildVisibility;
-import subvoyage.content.SvTeam;
-import subvoyage.content.type.block.component.ReplaceTeamIconc;
-import subvoyage.content.type.block.core.SvCoreBlock;
+import subvoyage.content.atlacian.AtlTeam;
+import subvoyage.content.common.type.block.component.ReplaceTeamIconc;
+import subvoyage.content.common.type.block.core.SvCoreBlock;
 
 import static mindustry.content.Items.copper;
 import static mindustry.type.ItemStack.with;
-import static subvoyage.content.SvItems.*;
+import static subvoyage.content.atlacian.AtlItems.*;
 import static subvoyage.feature.ext.block.BlockExt.atl;
 
-public class SvStorage {
+public class AtlStorage {
     public static Block
         corePuffer;
 
@@ -33,7 +33,7 @@ public class SvStorage {
             requirements(Category.effect, atl(coreZone),
                     with(spaclanium, 400, corallite, 400, clay, 150));
             components(
-                    new ReplaceTeamIconc<>(SvTeam.melius)
+                    new ReplaceTeamIconc<>(AtlTeam.melius)
             );
 
             //unitType = commute;

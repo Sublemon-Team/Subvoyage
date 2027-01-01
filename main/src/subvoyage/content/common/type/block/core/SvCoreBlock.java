@@ -1,4 +1,4 @@
-package subvoyage.content.type.block.core;
+package subvoyage.content.common.type.block.core;
 
 import arc.graphics.g2d.TextureRegion;
 import arc.struct.Seq;

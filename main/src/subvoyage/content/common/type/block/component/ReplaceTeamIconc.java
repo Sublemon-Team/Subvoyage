@@ -1,4 +1,4 @@
-package subvoyage.content.type.block.component;
+package subvoyage.content.common.type.block.component;
 
 import arc.graphics.g2d.TextureRegion;
 import lombok.RequiredArgsConstructor;

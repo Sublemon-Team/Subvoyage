@@ -1,4 +1,4 @@
-package subvoyage.content.type.shader;
+package subvoyage.content.common.type.shader;
 
 public class PlanetShader extends SvShader {
     public float alpha = 1f;
